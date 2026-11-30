@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2022 개정 초등학교 교육과정 | 핵심 요약</title>
+<style>
+:root {
+  --orange: #FF5E15;
+  --orange-light: #FF7A3D;
+  --navy: #182848;
+  --navy-light: #1e3a5f;
+  --gray: #888888;
+  --white: #FFFFFF;
+  --soft: #F4F8FC;
+  --track: #F0F4F8;
+  --text-dark: #182848;
+  --text-body: #475569;
+  --text-muted: #64748B;
+  --radius: 12px;
+  --radius-pill: 9999px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--navy);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--orange);
+  transition: box-shadow .3s;
+}
+.nav.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.3); }
+.nav-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; height: 64px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 18px; color: var(--white);
+  text-decoration: none;
+}
+.nav-logo .badge {
+  background: var(--orange); color: var(--white);
+  padding: 4px 12px; border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 700;
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  color: rgba(255,255,255,.7); text-decoration: none;
+  padding: 8px 16px; border-radius: 8px;
+  font-size: 14px; font-weight: 500;
+  transition: all .2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--white); background: rgba(255,255,255,.1);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: var(--navy);
+  position: relative; overflow: hidden;
+  padding-top: 64px;
+}
+.hero::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; width: 50%; height: 100%;
+  background: var(--orange);
+  clip-path: polygon(0 0, 85% 0, 65% 100%, 0 100%);
+}
+.hero::after {
+  content: ''; position: absolute;
+  bottom: 0; right: 0; width: 40%; height: 40%;
+  background: rgba(255,255,255,.03);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.hero-inner {
+  max-width: 1400px; margin: 0 auto; padding: 60px 32px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  align-items: center; position: relative; z-index: 1;
+  width: 100%;
+}
+.hero-text { color: var(--white); }
+.hero-badge {
+  display: inline-block; background: rgba(255,255,255,.2);
+  backdrop-filter: blur(4px);
+  padding: 6px 20px; border-radius: var(--radius-pill);
+  font-size: 14px; font-weight: 600; margin-bottom: 24px;
+  border: 1px solid rgba(255,255,255,.3);
+}
+.hero-title {
+  font-size: 56px; font-weight: 900; line-height: 1.15;
+  margin-bottom: 16px;
+}
+.hero-title span { color: var(--orange-light); }
+.hero-subtitle {
+  font-size: 20px; opacity: .85; margin-bottom: 12px;
+  font-weight: 400;
+}
+.hero-meta {
+  font-size: 14px; opacity: .6; margin-bottom: 32px;
+  line-height: 1.8;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 10px;
+  font-size: 15px; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all .25s;
+}
+.btn-primary { background: var(--orange); color: var(--white); }
+.btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,94,21,.4); }
+.btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.4); }
+.btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.1); }
+
+.hero-video {
+  background: rgba(0,0,0,.3); border-radius: 16px;
+  overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  border: 2px solid rgba(255,255,255,.1);
+}
+.hero-video video { width: 100%; display: block; }
+
+/* ─── SECTION COMMON ─── */
+section { padding: 100px 0; }
+.container { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-label {
+  display: inline-block; background: var(--orange);
+  color: var(--white); padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13px; font-weight: 700; margin-bottom: 16px;
+  letter-spacing: .05em;
+}
+.section-title { font-size: 36px; font-weight: 900; margin-bottom: 12px; }
+.section-desc { font-size: 16px; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+/* ─── OVERVIEW STATS ─── */
+#overview { background: var(--soft); }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  margin-bottom: 60px;
+}
+.stat-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 32px; text-align: center;
+  border-top: 4px solid var(--orange);
+  box-shadow: 0 4px 16px rgba(0,0,0,.05);
+  transition: transform .3s, box-shadow .3s;
+}
+.stat-card:nth-child(even) { border-top-color: var(--navy); }
+.stat-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
+.stat-number { font-size: 42px; font-weight: 900; color: var(--orange); }
+.stat-card:nth-child(even) .stat-number { color: var(--navy); }
+.stat-label { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.stat-desc { font-size: 13px; color: var(--text-body); margin-top: 8px; }
+
+/* ─── GOALS ─── */
+.goals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.goal-card {
+  background: var(--soft); border-radius: var(--radius);
+  padding: 32px; display: flex; gap: 20px;
+  transition: all .3s; cursor: default;
+  border-left: 5px solid transparent;
+}
+.goal-card:hover { background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.goal-card:nth-child(1) { border-left-color: var(--orange); }
+.goal-card:nth-child(2) { border-left-color: var(--navy); }
+.goal-card:nth-child(3) { border-left-color: var(--gray); }
+.goal-card:nth-child(4) { border-left-color: var(--orange); }
+.goal-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 900; color: var(--white);
+  flex-shrink: 0;
+}
+.goal-card:nth-child(odd) .goal-icon { background: var(--orange); }
+.goal-card:nth-child(even) .goal-icon { background: var(--navy); }
+.goal-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.goal-desc { font-size: 14px; color: var(--text-body); }
+
+/* ─── SOYANG (3 기초소양) ─── */
+.soyang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.soyang-card {
+  border-radius: var(--radius); padding: 36px; color: var(--white);
+  position: relative; overflow: hidden;
+  transition: transform .3s;
+}
+.soyang-card:hover { transform: translateY(-6px); }
+.soyang-card:nth-child(1) { background: linear-gradient(135deg, var(--orange), #ff8844); }
+.soyang-card:nth-child(2) { background: linear-gradient(135deg, var(--navy), #2a4a7f); }
+.soyang-card:nth-child(3) { background: linear-gradient(135deg, var(--orange), #e04500); }
+.soyang-card::after {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: rgba(255,255,255,.1);
+}
+.soyang-emoji { font-size: 36px; margin-bottom: 16px; }
+.soyang-title { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+.soyang-sub { font-size: 14px; opacity: .8; margin-bottom: 16px; }
+.soyang-detail { font-size: 14px; opacity: .9; line-height: 1.7; }
+
+/* ─── HOURS CHANGE ─── */
+#hours { background: var(--navy); color: var(--white); }
+.hours-flow {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px;
+  align-items: center; margin-bottom: 48px;
+}
+.hours-source, .hours-dest {
+  background: rgba(255,255,255,.06); border-radius: var(--radius);
+  padding: 32px; border: 1px solid rgba(255,255,255,.1);
+}
+.hours-source h3, .hours-dest h3 {
+  font-size: 20px; margin-bottom: 16px; color: var(--orange);
+}
+.hours-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.hours-item:last-child { border-bottom: none; }
+.hours-delta {
+  background: var(--orange); color: var(--white);
+  padding: 4px 12px; border-radius: var(--radius-pill);
+  font-size: 13px; font-weight: 700;
+}
+.hours-delta.navy { background: var(--navy-light); border: 1px solid rgba(255,255,255,.2); }
+.hours-arrow {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.hours-arrow .big-num {
+  font-size: 48px; font-weight: 900; color: var(--orange);
+}
+.hours-arrow svg { width: 60px; height: 60px; }
+.hours-summary {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.hours-summary-card {
+  background: rgba(255,255,255,.06); border-radius: var(--radius);
+  padding: 24px; text-align: center;
+  border: 1px solid rgba(255,255,255,.1);
+}
+.hours-summary-card .num { font-size: 36px; font-weight: 900; }
+.hours-summary-card:first-child .num { color: var(--orange); }
+.hours-summary-card:last-child .num { color: #4ade80; }
+
+/* ─── KEY CHANGES ─── */
+.changes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.change-card {
+  background: var(--soft); border-radius: var(--radius);
+  padding: 28px; display: flex; gap: 20px; align-items: flex-start;
+  transition: all .3s; cursor: pointer;
+  border: 2px solid transparent;
+}
+.change-card:hover { border-color: var(--orange); background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.change-card.expanded { grid-column: 1 / -1; border-color: var(--orange); background: var(--white); }
+.change-num {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; color: var(--white);
+  flex-shrink: 0;
+}
+.change-card:nth-child(odd) .change-num { background: var(--orange); }
+.change-card:nth-child(even) .change-num { background: var(--navy); }
+.change-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.change-desc { font-size: 14px; color: var(--text-body); }
+.change-detail {
+  display: none; margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 14px; color: var(--text-body); line-height: 1.8;
+}
+.change-card.expanded .change-detail { display: block; }
+.change-toggle {
+  font-size: 12px; color: var(--orange); margin-top: 8px;
+  font-weight: 600;
+}
+
+/* ─── ROADMAP ─── */
+#roadmap { background: var(--soft); }
+.timeline { position: relative; padding: 20px 0; }
+.timeline::before {
+  content: ''; position: absolute;
+  left: 50%; transform: translateX(-50%);
+  top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(to bottom, var(--orange), var(--navy), var(--orange));
+  border-radius: 2px;
+}
+.timeline-item {
+  display: flex; align-items: flex-start; margin-bottom: 48px;
+  position: relative;
+}
+.timeline-item:nth-child(odd) { flex-direction: row; }
+.timeline-item:nth-child(even) { flex-direction: row-reverse; }
+.timeline-content {
+  width: calc(50% - 48px);
+  background: var(--white); border-radius: var(--radius);
+  padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,.06);
+  transition: transform .3s, box-shadow .3s;
+}
+.timeline-content:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.1); }
+.timeline-dot {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 4px solid var(--white); z-index: 1;
+}
+.timeline-item:nth-child(1) .timeline-dot { background: var(--orange); }
+.timeline-item:nth-child(2) .timeline-dot { background: var(--navy); }
+.timeline-item:nth-child(3) .timeline-dot { background: var(--orange); }
+.timeline-stage {
+  display: inline-block; padding: 4px 14px;
+  border-radius: var(--radius-pill); font-size: 12px;
+  font-weight: 700; color: var(--white); margin-bottom: 12px;
+}
+.timeline-item:nth-child(odd) .timeline-stage { background: var(--orange); }
+.timeline-item:nth-child(even) .timeline-stage { background: var(--navy); }
+.timeline-date { font-size: 28px; font-weight: 900; margin-bottom: 4px; }
+.timeline-target { font-size: 16px; font-weight: 600; color: var(--text-muted); margin-bottom: 16px; }
+.timeline-list { list-style: none; }
+.timeline-list li {
+  padding: 8px 0; padding-left: 20px; position: relative;
+  font-size: 14px; color: var(--text-body);
+}
+.timeline-list li::before {
+  content: ''; position: absolute; left: 0; top: 16px;
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.timeline-item:nth-child(odd) .timeline-list li::before { background: var(--orange); }
+.timeline-item:nth-child(even) .timeline-list li::before { background: var(--navy); }
+
+/* ─── VIDEO SECTION ─── */
+#video { background: var(--navy); color: var(--white); }
+.video-wrapper {
+  max-width: 900px; margin: 0 auto;
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  border: 2px solid rgba(255,255,255,.1);
+}
+.video-wrapper video { width: 100%; display: block; }
+
+/* ─── PDF SECTION ─── */
+#pdf { background: var(--soft); }
+.pdf-embed {
+  max-width: 900px; margin: 0 auto;
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,.1);
+  border: 2px solid #e2e8f0;
+  background: var(--white);
+}
+.pdf-embed iframe {
+  width: 100%; height: 600px; border: none;
+}
+.pdf-download {
+  text-align: center; margin-top: 24px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--navy); color: rgba(255,255,255,.6);
+  padding: 40px 0; text-align: center; font-size: 14px;
+  position: relative;
+}
+footer::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: var(--orange);
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-title { font-size: 40px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .changes-grid { grid-template-columns: 1fr; }
+  .hours-flow { grid-template-columns: 1fr; }
+  .hours-arrow { transform: rotate(90deg); }
+  .timeline::before { left: 24px; }
+  .timeline-item, .timeline-item:nth-child(even) { flex-direction: row; }
+  .timeline-content { width: calc(100% - 60px); margin-left: auto; }
+  .timeline-dot { left: 24px; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero-title { font-size: 32px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .goals-grid { grid-template-columns: 1fr; }
+  .soyang-grid { grid-template-columns: 1fr; }
+  section { padding: 60px 0; }
+}
+
+/* ─── SCROLL TO TOP ─── */
+.scroll-top {
+  position: fixed; bottom: 32px; right: 32px;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--orange); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; cursor: pointer; border: none;
+  box-shadow: 0 4px 16px rgba(255,94,21,.4);
+  opacity: 0; transform: translateY(20px);
+  transition: all .3s; z-index: 99;
+}
+.scroll-top.show { opacity: 1; transform: translateY(0); }
+.scroll-top:hover { background: var(--orange-light); transform: translateY(-4px); }
+
+/* progress indicator */
+.progress-bar {
+  position: fixed; top: 64px; left: 0; height: 3px;
+  background: var(--orange); z-index: 101;
+  transition: width .1s;
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="badge">2022 개정</span>
+      초등학교 교육과정
+    </a>
+    <div class="nav-links">
+      <a href="#overview">개관</a>
+      <a href="#goals">교육목표</a>
+      <a href="#hours">시수변경</a>
+      <a href="#changes">핵심개정</a>
+      <a href="#roadmap">로드맵</a>
+      <a href="#video">영상</a>
+      <a href="#pdf">원문</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">교육부 고시 제2022-33호</div>
+      <h1 class="hero-title">2022 개정<br>교육과정 <span>총론</span></h1>
+      <p class="hero-subtitle">초등학교 교육과정 핵심 요약</p>
+      <p class="hero-meta">
+        근거: 2022 개정 교육과정 총론 시안 개발 연구 (황규호, 이화여대, 2022.12.)<br>
+        연차별 적용: 2024년(1~2) → 2025년(3~4) → 2026년(5~6)
+      </p>
+      <div class="hero-actions">
+        <a href="#video" class="btn btn-primary">&#9654; 영상 보기</a>
+        <a href="#overview" class="btn btn-outline">&#8595; 내용 보기</a>
+      </div>
+    </div>
+    <div class="hero-video">
+      <video src="2022_개정_초등학교_교육과정_모션그래픽.mp4" muted loop playsinline></video>
+    </div>
+  </div>
+</section>
+
+<!-- Overview -->
+<section id="overview">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">OVERVIEW</div>
+      <h2 class="section-title">개정 핵심 방향 3축</h2>
+      <p class="section-desc">단위학교 자율권 확대 · 디지털 전환 대응 · 저학년 발달 지원</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number">98h</div>
+        <div class="stat-label">교과 시수 확대</div>
+        <div class="stat-desc">1~2학년군 창체→교과 이동</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">34h+</div>
+        <div class="stat-label">정보교육 확대</div>
+        <div class="stat-desc">컴퓨팅 사고력 · 디지털 소양</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">20%</div>
+        <div class="stat-label">시수 증감 허용</div>
+        <div class="stat-desc">교과↔창체 영역 간 이동</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">3년</div>
+        <div class="stat-label">단계적 적용</div>
+        <div class="stat-desc">2024~2026 연차별 시행</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Goals -->
+<section id="goals">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">PART 1</div>
+      <h2 class="section-title">초등학교 교육 목표</h2>
+      <p class="section-desc">학생의 일상생활과 학습에 필요한 기본 습관 및 기초 능력을 기르고 바른 인성을 함양</p>
+    </div>
+    <div class="goals-grid">
+      <div class="goal-card reveal">
+        <div class="goal-icon">①</div>
+        <div>
+          <div class="goal-title">건강한 생활과 꿈</div>
+          <div class="goal-desc">자신의 소중함을 알고 건강한 생활 습관을 기르며, 풍부한 학습 경험을 통해 자신의 꿈을 키운다.</div>
+        </div>
+      </div>
+      <div class="goal-card reveal">
+        <div class="goal-icon">②</div>
+        <div>
+          <div class="goal-title">기초 능력과 상상력</div>
+          <div class="goal-desc">학습과 생활에서 문제를 발견하고 해결하는 기초 능력을 기르고, 이를 새롭게 경험할 수 있는 상상력을 키운다.</div>
+        </div>
+      </div>
+      <div class="goal-card reveal">
+        <div class="goal-icon">③</div>
+        <div>
+          <div class="goal-title">문화·자연 감수성</div>
+          <div class="goal-desc">다양한 문화 활동을 즐기며 자연과 생활 속에서 아름다움과 행복을 느낄 수 있는 심성을 기른다.</div>
+        </div>
+      </div>
+      <div class="goal-card reveal">
+        <div class="goal-icon">④</div>
+        <div>
+          <div class="goal-title">규칙·질서와 배려 <small style="color:var(--orange)">[보완]</small></div>
+          <div class="goal-desc">일상생활과 학습에 필요한 규칙과 질서를 지키고 서로 돕고 배려하는 태도를 기른다.</div>
+        </div>
+      </div>
+    </div>
+    <div class="soyang-grid">
+      <div class="soyang-card reveal">
+        <div class="soyang-emoji">&#128218;</div>
+        <div class="soyang-title">언어 소양</div>
+        <div class="soyang-sub">한글 해득</div>
+        <div class="soyang-detail">
+          입학 초기 적응 34h을 국어로 이동<br>
+          1~2학년 국어 448h → 482h (+34h)<br>
+          초기 학습 격차 예방·책임교육 구현
+        </div>
+      </div>
+      <div class="soyang-card reveal">
+        <div class="soyang-emoji">&#128290;</div>
+        <div class="soyang-title">수리 소양</div>
+        <div class="soyang-sub">기초 학력</div>
+        <div class="soyang-detail">
+          생활·학습 문제 해결의 기초 능력<br>
+          국어사용·수리 능력 부족 학생 대상<br>
+          기초 학습 향상 별도 프로그램 운영
+        </div>
+      </div>
+      <div class="soyang-card reveal">
+        <div class="soyang-emoji">&#128187;</div>
+        <div class="soyang-title">디지털 소양</div>
+        <div class="soyang-sub">정보교육</div>
+        <div class="soyang-detail">
+          기초소양으로 디지털 소양 최초 도입<br>
+          실과(17h)+자율시간 등 활용 34h+<br>
+          컴퓨팅 사고력 기반 문제 해결 강조
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hours Change -->
+<section id="hours">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">PART 2</div>
+      <h2 class="section-title" style="color:var(--white)">1~2학년군 시수 변경</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,.6)">총 시수 1,744시간 유지 · 창체 98시간을 교과로 이동</p>
+    </div>
+    <div class="hours-flow">
+      <div class="hours-source reveal-left">
+        <h3>&#128308; 창의적 체험활동 감축</h3>
+        <div class="hours-item">
+          <span>안전한 생활 삭제</span>
+          <span class="hours-delta">-64h</span>
+        </div>
+        <div class="hours-item">
+          <span>입학 초기 적응 축소</span>
+          <span class="hours-delta">-34h</span>
+        </div>
+        <div class="hours-item" style="font-weight:700; font-size:18px; color:var(--orange);">
+          <span>336h → 238h</span>
+          <span class="hours-delta" style="font-size:16px;">-98h</span>
+        </div>
+      </div>
+      <div class="hours-arrow reveal">
+        <svg viewBox="0 0 60 60" fill="none"><path d="M5 30h40M35 18l15 12-15 12" stroke="#FF5E15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="big-num">98h</div>
+        <svg viewBox="0 0 60 60" fill="none"><path d="M5 30h40M35 18l15 12-15 12" stroke="#FF5E15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="hours-dest reveal-right">
+        <h3>&#128994; 교과 시수 확대</h3>
+        <div class="hours-item">
+          <span>국어 (한글 해득)</span>
+          <span class="hours-delta" style="background:var(--navy)">448→482h (+34h)</span>
+        </div>
+        <div class="hours-item">
+          <span>바른 생활 (안전 태도)</span>
+          <span class="hours-delta" style="background:var(--navy)">128→144h (+16h)</span>
+        </div>
+        <div class="hours-item">
+          <span>슬기로운 생활 (탐구)</span>
+          <span class="hours-delta" style="background:var(--navy)">192→224h (+32h)</span>
+        </div>
+        <div class="hours-item">
+          <span>즐거운 생활 (신체활동)</span>
+          <span class="hours-delta" style="background:var(--navy)">384→400h (+16h)</span>
+        </div>
+      </div>
+    </div>
+    <div class="hours-summary">
+      <div class="hours-summary-card reveal">
+        <div class="num">1,506h</div>
+        <div style="color:rgba(255,255,255,.6); margin-top:4px;">1~2학년군 교과 수업 시수</div>
+        <div style="color:var(--orange); font-size:14px; margin-top:4px;">기존 대비 +98시간 순증</div>
+      </div>
+      <div class="hours-summary-card reveal">
+        <div class="num">1,744h</div>
+        <div style="color:rgba(255,255,255,.6); margin-top:4px;">총 수업 시수 유지</div>
+        <div style="color:#4ade80; font-size:14px; margin-top:4px;">현장 부담 최소화</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key Changes -->
+<section id="changes">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">PART 3</div>
+      <h2 class="section-title">7대 핵심 개정 사항</h2>
+      <p class="section-desc">카드를 클릭하면 상세 내용을 확인할 수 있습니다</p>
+    </div>
+    <div class="changes-grid">
+      <div class="change-card reveal" onclick="toggleChange(this)">
+        <div class="change-num">01</div>
+        <div>
+          <div class="change-title">학교자율시간 도입</div>
+          <div class="change-desc">3~6학년 · 연 최대 58~64시간</div>
+          <div class="change-detail">
+            <strong>적용 대상:</strong> 초등학교 3~6학년 (1~2학년 제외)<br>
+            <strong>확보 방식:</strong> 연간 34주 기준 교과별 및 창체 수업 시간의 학기별 1주 수업 시간 확보<br>
+            <strong>운영 내용:</strong> 국가 교육과정에 제시된 교과 외 새로운 '과목'이나 '활동' 개설·운영 가능<br>
+            <strong>초등 특수성:</strong> 담임교사 중심 실행을 고려해 '활동' 운영도 허용
+          </div>
+          <div class="change-toggle">&#9660; 더 보기</div>
+        </div>
+      </div>
+      <div class="change-card reveal" onclick="toggleChange(this)">
+        <div class="change-num">02</div>
+        <div>
+          <div class="change-title">교과↔창체 20% 시수 증감</div>
+          <div class="change-desc">영역 간 상호 이동 허용</div>
+          <div class="change-detail">
+            <strong>2015 개정:</strong> 교과(군)별 20% 범위 내 증감만 허용. 교과↔창체 이동 불가<br>
+            <strong>2022 개정:</strong> 교과(군)별 및 창체의 20% 범위 내에서 영역 간 시수 증감·상호 이동 가능<br>
+            <strong>보호:</strong> 체육·예술(음악/미술) 교과는 기준 수업 시수 감축 금지
+          </div>
+          <div class="change-toggle">&#9660; 더 보기</div>
+        </div>
+      </div>
+      <div class="change-card reveal" onclick="toggleChange(this)">
+        <div class="change-num">03</div>
+        <div>
+          <div class="change-title">진로연계교육 신설</div>
+          <div class="change-desc">학교급 간 전환기 적응 지원</div>
+          <div class="change-detail">
+            입학 초기 및 상급 학교 진학·진급 전 학기 일부 시간 활용.<br>
+            역량 함양 및 자기주도적 학습 능력 향상에 중점.<br>
+            교과 연계 진로 활동, 중학교 생활·학습 준비 및 진로 탐색 자율 운영.
+          </div>
+          <div class="change-toggle">&#9660; 더 보기</div>
+        </div>
+      </div>
+      <div class="change-card reveal" onclick="toggleChange(this)">
+        <div class="change-num">04</div>
+        <div>
+          <div class="change-title">정보교육 34시간+ 확대</div>
+          <div class="change-desc">컴퓨팅 사고력 · 디지털 소양</div>
+          <div class="change-detail">
+            ICT 활용을 넘어 컴퓨팅 사고력(CT) 기반 문제 해결력과 디지털 소양 함양.<br>
+            5~6학년 실과 정보영역(17h) + 학교자율시간 등 활용해 34시간 이상 편성.<br>
+            총 수업 시수 증가·타 교과 감축 없이 기존 시수 틀 안에서 확대.
+          </div>
+          <div class="change-toggle">&#9660; 더 보기</div>
+        </div>
+      </div>
+      <div class="change-card reveal" onclick="toggleChange(this)">
+        <div class="change-num">05</div>
+        <div>
+          <div class="change-title">안전교육 통합교과 연계</div>
+          <div class="change-desc">1~2학년 64h 교과 이관</div>
+          <div class="change-detail">
+            창체 '안전한 생활'(64h) 삭제 → 통합교과·안전훈련과의 내용 중복 해소.<br>
+            64시간을 통합교과로 이관: 바른(+16h), 슬기로운(+32h), 즐거운(+16h).<br>
+            교과 연계 안전 성취기준 개발.
+          </div>
+          <div class="change-toggle">&#9660; 더 보기</div>
+        </div>
+      </div>
+      <div class="change-card reveal" onclick="toggleChange(this)">
+        <div class="change-num">06</div>
+        <div>
+          <div class="change-title">저학년 신체활동 강화</div>
+          <div class="change-desc">놀이 및 신체 활동 기회 확대</div>
+          <div class="change-detail">
+            누리과정과 초 3~4 체육 사이 1~2학년 신체활동 부족 해소.<br>
+            '즐거운 생활' 내 놀이·표현 위주에서 신체활동 강화 성취기준 개발.<br>
+            총론 지침: "1~2학년에게 실내·외 놀이 및 신체 활동 기회 충분히 제공"
+          </div>
+          <div class="change-toggle">&#9660; 더 보기</div>
+        </div>
+      </div>
+      <div class="change-card reveal" onclick="toggleChange(this)">
+        <div class="change-num">07</div>
+        <div>
+          <div class="change-title">법정교육 사전협의제 신설</div>
+          <div class="change-desc">국가교육위원회 사전 협의 의무화</div>
+          <div class="change-detail">
+            의무 부과 법정교육 관련 법령 제·개정 시 국가교육위원회 사전 협의 의무화.<br>
+            학교 부담 완화 및 교육과정 운영 자율성 보호.
+          </div>
+          <div class="change-toggle">&#9660; 더 보기</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Roadmap -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">PART 4</div>
+      <h2 class="section-title">연차별 적용 로드맵</h2>
+      <p class="section-desc">2024~2026 단계적 적용으로 현장 안착 지원</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content reveal-left">
+          <div class="timeline-stage">STAGE 01</div>
+          <div class="timeline-date">2024년 3월</div>
+          <div class="timeline-target">초등학교 1, 2학년</div>
+          <ul class="timeline-list">
+            <li>국어 +34h (한글 해득 교육 집중)</li>
+            <li>통합교과 +64h (안전교육 이관)</li>
+            <li>저학년 신체활동 강화</li>
+            <li>입학 초기 적응 34h 유지</li>
+          </ul>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content reveal-right">
+          <div class="timeline-stage">STAGE 02</div>
+          <div class="timeline-date">2025년 3월</div>
+          <div class="timeline-target">초등학교 3, 4학년</div>
+          <ul class="timeline-list">
+            <li>학교자율시간 도입 (최대 연 58h)</li>
+            <li>교과·창체 영역 간 20% 시수 증감</li>
+            <li>진로연계교육 적용 시작</li>
+          </ul>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content reveal-left">
+          <div class="timeline-stage">STAGE 03</div>
+          <div class="timeline-date">2026년 3월</div>
+          <div class="timeline-target">초등학교 5, 6학년</div>
+          <ul class="timeline-list">
+            <li>학교자율시간 (최대 연 64h)</li>
+            <li>정보교육 34시간+ 전면 적용</li>
+            <li>실과·학교자율시간 연계</li>
+          </ul>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video -->
+<section id="video">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">MOTION GRAPHIC</div>
+      <h2 class="section-title" style="color:var(--white)">모션그래픽 영상</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,.6)">2022 개정 초등학교 교육과정 핵심 요약 영상</p>
+    </div>
+    <div class="video-wrapper reveal">
+      <video src="2022_개정_초등학교_교육과정_모션그래픽.mp4" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+</section>
+
+<!-- PDF -->
+<section id="pdf">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">DOCUMENT</div>
+      <h2 class="section-title">발표자료 원문 (PDF)</h2>
+      <p class="section-desc">핵심 요약본 PDF 원문을 확인하세요</p>
+    </div>
+    <div class="pdf-embed reveal">
+      <iframe src="2022_개정_초등학교_교육과정_발표자료.pdf"></iframe>
+    </div>
+    <div class="pdf-download">
+      <a href="2022_개정_초등학교_교육과정_발표자료.pdf" download class="btn btn-primary" style="margin-top:20px;">&#128196; PDF 다운로드</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>2022 개정 교육과정 · 초등학교 교육과정 핵심 요약</p>
+    <p style="margin-top:8px; opacity:.5;">근거: 교육부 고시 제2022-33호 · 총론 시안 개발 연구 (황규호, 이화여대)</p>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// Nav scroll effect
+const nav = document.getElementById('nav');
+const scrollTop = document.getElementById('scrollTop');
+const progressBar = document.getElementById('progressBar');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 50);
+  scrollTop.classList.toggle('show', y > 400);
+
+  // Progress bar
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (y / h * 100) + '%';
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  sections.forEach(s => {
+    const top = s.offsetTop - 100;
+    const bot = top + s.offsetHeight;
+    const link = document.querySelector(`.nav-links a[href="#${s.id}"]`);
+    if (link) link.classList.toggle('active', y >= top && y < bot);
+  });
+});
+
+// Hero video autoplay on scroll
+const heroVideo = document.querySelector('.hero-video video');
+const heroObserver = new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) heroVideo.play().catch(() => {});
+  else heroVideo.pause();
+}, { threshold: 0.3 });
+heroObserver.observe(heroVideo);
+
+// Change card expand/collapse
+function toggleChange(card) {
+  const wasExpanded = card.classList.contains('expanded');
+  document.querySelectorAll('.change-card').forEach(c => {
+    c.classList.remove('expanded');
+    c.querySelector('.change-toggle').innerHTML = '&#9660; 더 보기';
+  });
+  if (!wasExpanded) {
+    card.classList.add('expanded');
+    card.querySelector('.change-toggle').innerHTML = '&#9650; 접기';
+  }
+}
+</script>
+</body>
+</html>
